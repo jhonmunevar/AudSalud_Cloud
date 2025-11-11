@@ -1,0 +1,13 @@
+users:
+  - username: admin
+    password: admin123
+    role: Administrador
+  - username: eps_demo
+    password: eps2025
+    role: EPS
+  - username: ips_demo
+    password: ips2025
+    role: IPS
+  - username: auditor
+    password: audit2025
+    role: Auditor

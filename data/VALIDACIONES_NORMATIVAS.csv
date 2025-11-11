@@ -1,0 +1,21 @@
+id_regla,modulo,nivel,archivo,campo,tipo_validacion,severidad,expresion,mensaje_error,norma,articulo,activo
+RIPS-AC-001,Validación RIPS,Estructura,AC,cups,obligatorio,alta,isnull(cups),CUPS vacío en AC,Res. 2275/2023,Anexo Técnico,1
+RIPS-AC-002,Validación RIPS,Estructura,AC,id_usuario,referencial,alta,not exists(id_usuario in US.id_usuario),Paciente en AC no existe en US,Res. 2275/2023,Anexo Técnico,1
+RIPS-AF-001,Validación RIPS,Duplicidad,AF,num_factura,duplicados,alta,duplicated(num_factura),Factura duplicada en AF,Res. 2275/2023,Anexo Técnico,1
+RIPS-AC-003,Validación RIPS,Coherencia temporal,AC,fecha_servicio vs fecha_fact,fechas,media,AC.fecha_servicio > AF.fecha_fact,Fecha de servicio posterior a la factura,Res. 2275/2023,Anexo Técnico,1
+RIPS-AM-001,Validación RIPS,Estructura,AM,cums,obligatorio,alta,isnull(cums),CUMS vacío en AM,Res. 2275/2023,Anexo Técnico,1
+RIPS-AT-001,Validación RIPS,Estructura,AT,servicio,obligatorio,media,isnull(servicio),Servicio vacío en AT,Res. 2275/2023,Anexo Técnico,1
+RIPS-AP-001,Validación RIPS,Estructura,AP,cups,obligatorio,alta,isnull(cups),CUPS vacío en AP,Res. 2275/2023,Anexo Técnico,1
+RIPS-US-001,Validación RIPS,Dominio,US,sexo,valor_permitido,media,"sexo not in ('M','F')",Valor de sexo inválido en US,Res. 2275/2023,Anexo Técnico,1
+CTTO-001,Contratos & Glosas,Contractual,AC+CONTRATOS,cups,existe_contrato,alta,"left_join(CONTRATOS on eps,ips,cups) is null",Servicio no pactado en contrato,Dec. 441/2022,Acuerdo de Voluntades,1
+CTTO-002,Contratos & Glosas,Vigencia,AC+CONTRATOS,fecha_servicio,vigencia,alta,fecha_servicio not between inicio_vigencia and fin_vigencia,Servicio fuera de vigencia contractual,Dec. 441/2022,Términos contractuales,1
+CTTO-003,Contratos & Glosas,Autorización,AC+CONTRATOS,autorizado,requerida,alta,requiere_autorizacion=1 and autorizado=0,Servicio requiere autorización y no la tiene,Dec. 441/2022,Soportes,1
+TAR-001,Simulación Tarifaria,Financiero,AC+TARIFARIO,precio_unitario vs valor_max_ref,tope_tarifario,media,precio_unitario > valor_max_ref,Precio supera tope tarifario de referencia,Res. 2806/2022,Manual tarifario,1
+MIP-001,MIPRES–ADRES,Trazabilidad,MIPRES+ADRES,id_prescripcion,recobro_pendiente,media,prescrito_suministrado and not exists(recobro) after 30d,Prescripción suministrada sin recobro tras 30 días,Res. 740/2024,Recobros ADRES,1
+MIP-002,MIPRES–ADRES,Dominio,MIPRES,estado,valor_permitido,baja,"estado not in ('Prescrito','Suministrado','Recobrado')",Estado no permitido en MIPRES,Res. 740/2024,Estados,1
+HAB-001,Habilitación,Cumplimiento,CHECKLIST,estandar,porcentaje_minimo,media,cumplimiento < 0.8,Estándar de habilitación en rojo (<80%),Res. 3100/2019,Anexos,1
+SEG-001,Seguridad del Paciente,Eventos,AC,dx_principal,alerta_riesgo,baja,frecuencia(dx_principal) > p95,Concentración atípica de eventos por diagnóstico,Res. 2438/2018,Reporte EA,1
+INT-001,Validación RIPS,Integridad,AC+AF,num_factura,llave_foranea,alta,not exists(AC.num_factura in AF.num_factura),AC sin factura en AF,Res. 2275/2023,Anexo Técnico,1
+INT-002,Validación RIPS,Integridad,AM+AF,num_factura,llave_foranea,alta,not exists(AM.num_factura in AF.num_factura),AM sin factura en AF,Res. 2275/2023,Anexo Técnico,1
+INT-003,Validación RIPS,Dominio,AF,eps,valor_permitido,media,eps is null or eps='',EPS vacío o inválido en AF,Res. 2275/2023,Anexo Técnico,1
+INT-004,Validación RIPS,Coherencia,AF,valor_total,numerico_no_negativo,media,valor_total < 0,Valor total negativo en AF,Res. 2275/2023,Anexo Técnico,1
